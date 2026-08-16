@@ -11,26 +11,18 @@ plugins {
 }
 
 repositories {
-    mavenLocal()
     maven {
         url = uri('https://repo.maven.apache.org/maven2')
     }
-
+    // paymenthub-ee-bom 2.0.0-SNAPSHOT lives on the official Mifos JFrog. The old
+    // fyn-libs-snapshot repo is gone, and the local JFrog sandbox this used to point
+    // at (localhost:8081, with credentials from the environment) meant the build did
+    // not resolve at all outside one machine.
     maven {
-        url = uri('https://jfrog.sandbox.fynarfin.io/artifactory/fyn-libs-snapshot')
+        url = uri('https://mifos.jfrog.io/artifactory/phee-gradle-local')
     }
-
-    // Mifos Platform BOM is consumed from the local JFrog Artifactory sandbox
-    // (Docker Compose in proposal/local-jfrog/). Swap this host for the
-    // production Mifos JFrog when the official BOM is ready.
     maven {
-        name = 'LocalJFrog'
-        url = uri('http://localhost:8081/artifactory/mifos-platform-snapshot')
-        allowInsecureProtocol = true
-        credentials {
-            username = findProperty('localJfrog.user') ?: System.getenv('LOCAL_JFROG_USER')
-            password = findProperty('localJfrog.key') ?: System.getenv('LOCAL_JFROG_KEY')
-        }
+        url = uri('https://mifos.jfrog.io/artifactory/mifosx-gradle-local')
     }
 }
 
@@ -38,7 +30,7 @@ dependencies {
     // Mifos Platform BOM pins Spring Boot 3.4, Camel 4, Zeebe 8, Jakarta EE 10
     // and every other shared library version. Do NOT hardcode managed versions.
     // This is a deployable application (leaf node), so use enforcedPlatform().
-    implementation enforcedPlatform('org.mifos.platform:mifos-platform-bom:1.0.0-SNAPSHOT')
+    implementation enforcedPlatform('org.mifos:paymenthub-ee-bom:2.0.0-SNAPSHOT')
 
     implementation 'org.springframework.boot:spring-boot-starter'
     implementation 'org.springframework.boot:spring-boot-starter-web'
