@@ -57,7 +57,6 @@ public class ZeebeWorkers {
                     Map<String, Object> variables;
                     if (isAmsLocalEnabled) {
                         Exchange ex = new DefaultExchange(camelContext);
-                        // Do stuff here
                         variables = job.getVariablesAsMap();
 
                         JSONObject channelRequest = new JSONObject((String) variables.get("channelRequest"));
@@ -98,7 +97,6 @@ public class ZeebeWorkers {
                     Map<String, Object> variables;
                     if (isAmsLocalEnabled) {
                         Exchange ex = new DefaultExchange(camelContext);
-                        // Do stuff here
                         variables = job.getVariablesAsMap();
                         JSONObject channelRequest = new JSONObject((String) variables.get("channelRequest"));
                         String transactionId = (String) variables.get(TRANSACTION_ID);

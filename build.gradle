@@ -51,8 +51,8 @@ dependencies {
 }
 
 group = 'org.mifos'
-version = '0.0.1-SNAPSHOT'
-description = 'ph-ee-connector-ams-paygops'
+version = '2.0.0.mifos-SNAPSHOT'
+description = 'paymenthub-ee-connector-ams-paygops'
 sourceCompatibility = JavaVersion.VERSION_21
 targetCompatibility = JavaVersion.VERSION_21
 
@@ -67,3 +67,10 @@ publishing {
 tasks.withType(JavaCompile) {
     options.encoding = 'UTF-8'
 }
+
+// Fixed jar name so the Dockerfile can copy the boot jar by name. `gradlew build`
+// also produces a -plain.jar, which has no main class.
+tasks.named('bootJar') {
+    archiveFileName = 'app.jar'
+}
+
