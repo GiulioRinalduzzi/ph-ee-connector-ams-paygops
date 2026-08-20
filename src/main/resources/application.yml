@@ -3,7 +3,9 @@ camel:
   springboot:
     main-run-controller: true
   dataformat:
-    json-jackson:
+    # Camel 4 renamed this data format from `json-jackson` to `jackson`. With the
+    # old key the routes marshalled with a default ObjectMapper instead of ours.
+    jackson:
       auto-discover-object-mapper: true
 
 zeebe:
