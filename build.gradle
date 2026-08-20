@@ -53,8 +53,8 @@ dependencies {
 group = 'org.mifos'
 version = '2.0.0.mifos-SNAPSHOT'
 description = 'paymenthub-ee-connector-ams-paygops'
-sourceCompatibility = JavaVersion.VERSION_21
-targetCompatibility = JavaVersion.VERSION_21
+java.sourceCompatibility = JavaVersion.VERSION_21
+java.targetCompatibility = JavaVersion.VERSION_21
 
 publishing {
     publications {
@@ -66,6 +66,12 @@ publishing {
 
 tasks.withType(JavaCompile) {
     options.encoding = 'UTF-8'
+}
+
+// spring-boot-starter-test ships JUnit 5; without this Gradle defaults to the
+// JUnit 4 runner and silently skips every JUnit 5 test.
+tasks.named('test') {
+    useJUnitPlatform()
 }
 
 // Fixed jar name so the Dockerfile can copy the boot jar by name. `gradlew build`
